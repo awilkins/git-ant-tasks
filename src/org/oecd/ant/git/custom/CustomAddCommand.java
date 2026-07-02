@@ -174,7 +174,7 @@ public class CustomAddCommand extends GitCommand<DirCache> {
 
 								if (FileMode.GITLINK != mode) {
 									entry.setLength(sz);
-									entry.setLastModified(f.getEntryLastModified());
+									entry.setLastModified(f.getEntryLastModifiedInstant());
 									long contentSize = f.getEntryContentLength();
 									InputStream in = f.openEntryStream();
 									try {

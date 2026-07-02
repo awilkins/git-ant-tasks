@@ -34,4 +34,10 @@ public class SimpleProgressMonitor implements ProgressMonitor {
 		return false;
 	}
 
+	/**
+	 * No implementation of showing duration
+	 */
+	public void showDuration(boolean show) {
+	}
+
 }

@@ -4,22 +4,22 @@
   <groupId>org.oecd.ant</groupId>
   <artifactId>org.oecd.ant.git</artifactId>
   <version>1.3.0</version>
-  
+
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
-  
+
   <scm>
     <connection>scm:git:https://pacps01.oecd.org/gitblit/r/ant/git-ant-tasks.git</connection>
   </scm>
-  
+
   <repositories>
     <repository>
       <id>jgit-repository</id>
       <url>https://repo.eclipse.org/content/groups/releases/</url>
     </repository>
   </repositories>
-  
+
   <build>
     <sourceDirectory>src</sourceDirectory>
     <resources>
@@ -30,7 +30,7 @@
         </excludes>
       </resource>
     </resources>
-    
+
     <pluginManagement>
       <plugins>
         <plugin>
@@ -50,14 +50,14 @@
         </plugin>
       </plugins>
     </pluginManagement>
-    
+
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.1</version>
         <configuration>
-          <source>1.7</source>
-          <target>1.7</target>
+          <source>8</source>
+          <target>8</target>
           <encoding>UTF-8</encoding>
         </configuration>
       </plugin>
@@ -95,10 +95,26 @@
           </execution>
         </executions>
       </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.8.0</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>copy-dependencies</goal>
+            </goals>
+            <phase>package</phase>
+            <configuration>
+              <includeScope>compile</includeScope>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
     <finalName>${project.artifactId}-${project.version}-${buildNumber}</finalName>
   </build>
-  
+
   <dependencies>
     <dependency>
      <groupId>org.slf4j</groupId>
@@ -109,7 +125,7 @@
     <dependency>
       <groupId>org.eclipse.jgit</groupId>
       <artifactId>org.eclipse.jgit</artifactId>
-      <version>4.1.0.201509280440-r</version>
+      <version>7.7.0.202606012155-r</version>
       <exclusions>
        <exclusion>
         <artifactId>httpclient</artifactId>
@@ -124,5 +140,5 @@
       <scope>provided</scope>
     </dependency>
   </dependencies>
-  
+
 </project>

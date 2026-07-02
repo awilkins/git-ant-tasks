@@ -104,7 +104,7 @@ public class CommitTask extends AbstractGitTask {
 
 		RevCommit commit = cc.call();
 
-		Ref head = git.getRepository().getRef(Constants.HEAD);
+		Ref head = git.getRepository().findRef(Constants.HEAD);
 
 		String branchName;
 		if (!head.isSymbolic())

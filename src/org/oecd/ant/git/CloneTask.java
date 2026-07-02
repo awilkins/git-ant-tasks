@@ -96,7 +96,7 @@ public class CloneTask extends Task {
 			Git git = cc.call();
 
 			// some testing on current HEAD, wrong branch parameter can leave the clone in a bad state
-			Ref headRef = git.getRepository().getRef(Constants.HEAD);
+			Ref headRef = git.getRepository().findRef(Constants.HEAD);
 			if (headRef != null) {
 				if (!headRef.isSymbolic())
 					throw new BuildException("detached HEAD");

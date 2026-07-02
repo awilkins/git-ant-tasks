@@ -34,7 +34,7 @@ public class RefTask extends AbstractGitTask {
 
 	@Override
 	protected void executeCustom(Git git) throws Exception {
-		Ref ref = git.getRepository().getRef(name);
+		Ref ref = git.getRepository().findRef(name);
 		if (ref == null) {
 			throw new BuildException(MessageFormat.format("Ref ''{1}'' not found in ''{0}''", getRepo().getAbsolutePath(), name));
 		}
